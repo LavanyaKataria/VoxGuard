@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # VoxGuard – AI Voice Agent Safety & Invariant Verification Engine
 
 Yubi Engineering Campus Challenge · **Problem 4** · Lavanya Kataria · VIT Bhopal University · 23BAI11040
@@ -154,3 +155,7 @@ A stored finding looks like: `policy_id=VG-CLM-001, rule_id=CLM-RISKFREE, severi
 - Evidence for PII findings is redacted, but raw transcripts are stored in the audit DB for traceability; production use would need encryption/tokenisation and a retention policy.
 - Unplaced consent/escalation events (no `turn_index`/timestamp) are given the benefit of the doubt.
 - Streamlit Cloud storage is ephemeral (see above).
+=======
+# VoxGuard
+AI voice agent safety &amp; invariant verification engine
+>>>>>>> 3bef2d4131f1ba9f472152b1d7fe6657c1769d51
