@@ -4,7 +4,7 @@
 **Institution & Roll Identifier:** VIT Bhopal University | 23BAI11040
 **GitHub Repository Link:** https://github.com/LavanyaKataria/VoxGuard
 **Live Demo:** https://voxguard-w7tfy4ggxrserbqnnv4o7m.streamlit.app/
-**Target Commit Hash:** `e0536017a41c1d6bd0ed311ed0eee3daead65018`
+**Target Commit Hash:** `073afef3a8159927603240876a0b31ec96189ab6`
 
 ## 1. Problem Definition
 
