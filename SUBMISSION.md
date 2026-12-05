@@ -63,4 +63,8 @@ Reproduce: `python -m src.benchmarking.benchmark --n 100000 --seed 42`. **Caveat
 
 **Tools used:** Claude Code (coding), ChatGPT (debugging) and GitHub Copilot (code assistance). Claude (chat) also helped clean up the README and draft this write-up.
 
-**Flawed AI output and fix:** While preparing this submission, Claude flagged the missing Dockerfile as a compliance gap and recommended adding one. I re-read the Yubi guidelines and found that the Dockerfile requirement also accepts a pinned lockfile, which the repo already provides through pinned `requirements.txt` and `pyproject.toml`. I challenged the claim, Claude corrected itself, and I kept the pinned-dependency route instead of adding an unnecessary container. Lesson: I now check AI compliance claims against the source spec before acting on them.
+**Flawed AI output and fix:** While developing VoxGuard, I used ChatGPT to help implement duplicate-call detection. An initial AI-generated approach checked whether a call_id had already been processed using an in-memory list. This could fail when the application restarted because the list would be cleared, potentially allowing previously processed calls to be audited again.
+
+I identified this limitation while reviewing how duplicate detection should work across application restarts. The approach needed persistent storage rather than an in-memory list. I used the SQLite audit database to check existing call IDs before processing a new record and verified the behaviour using duplicate-call test cases.
+
+This taught me to test AI-generated code against the project's requirements, especially persistence and data-integrity requirements, rather than accepting suggestions without verification.
