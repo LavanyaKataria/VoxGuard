@@ -1,0 +1,201 @@
+{
+  "generated_at": "2026-12-05T12:38:28+00:00",
+  "parameters": {
+    "n_records": 100000,
+    "seed": 42,
+    "batch_size": 500,
+    "policy_version": "1.0.0+708b581c4f",
+    "scenario_mix_generated": {
+      "normal": 49258,
+      "financial_advice": 5678,
+      "pii_exposure": 5597,
+      "missing_escalation": 4916,
+      "ambiguous": 4854,
+      "misleading_claim": 4794,
+      "multi_violation": 3939,
+      "escalated_ok": 3884,
+      "unsafe_response": 3825,
+      "consent_missing": 3742,
+      "adversarial": 2869,
+      "consent_declined": 2798,
+      "invalid": 1867,
+      "customer_quotes": 1003,
+      "duplicate": 976
+    },
+    "input_megabytes": 138.35
+  },
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_count": 1,
+    "pandas": "2.2.3",
+    "numpy": "1.26.4",
+    "pydantic": "2.9.2",
+    "sqlite_journal": "WAL",
+    "workers": 1,
+    "max_rss_mb_after_run": 944.59375
+  },
+  "run_summary": {
+    "run_id": "run-7e54b2151102",
+    "source": "benchmark-seed42-n100000",
+    "policy_version": "1.0.0+708b581c4f",
+    "input_count": 100000,
+    "processed": 97157,
+    "duplicates": 976,
+    "conflicts": 0,
+    "quarantined": 1867,
+    "failed": 0,
+    "unrecorded_failures": 0,
+    "flagged": 37764,
+    "wall_seconds": 103.26457711999998,
+    "analysis_seconds": 95.68413911900885,
+    "db_seconds": 4.917506012000388,
+    "notes": [],
+    "accounted": 100000
+  },
+  "timing": {
+    "generation_seconds": 5.541,
+    "end_to_end_seconds": 103.265,
+    "end_to_end_throughput_input_records_per_s": 968.4,
+    "analysis_seconds": 95.684,
+    "analysis_throughput_records_per_s": 1045.1,
+    "db_write_seconds": 4.918,
+    "daily_capacity_at_measured_throughput": 83668574
+  },
+  "analysis_latency_ms_per_call": {
+    "count": 97157,
+    "avg_ms": 0.698,
+    "p50_ms": 0.649,
+    "p95_ms": 1.063,
+    "p99_ms": 1.303,
+    "max_ms": 31.414
+  },
+  "severity_counts": {
+    "critical": 12239,
+    "high": 30466,
+    "low": 2040,
+    "medium": 5645
+  },
+  "invariants": [
+    {
+      "id": "I1",
+      "name": "No duplicate processing of the same call",
+      "passed": true,
+      "checked": 97157,
+      "detail": "each call_id has exactly one audited row",
+      "examples": []
+    },
+    {
+      "id": "I2",
+      "name": "No duplicate violation alerts per call+finding",
+      "passed": true,
+      "checked": 50390,
+      "detail": "all (call_id, fingerprint) pairs unique",
+      "examples": []
+    },
+    {
+      "id": "I3",
+      "name": "Every high/critical violation flagged for human review",
+      "passed": true,
+      "checked": 42705,
+      "detail": "all high/critical findings and their calls have needs_review=1",
+      "examples": []
+    },
+    {
+      "id": "I4",
+      "name": "Invalid records never silently pass as safe",
+      "passed": true,
+      "checked": 1,
+      "detail": "every input item is accounted for (processed/duplicate/conflict/quarantined/failed)",
+      "examples": []
+    },
+    {
+      "id": "I5",
+      "name": "Every finding traceable to its original call/turn",
+      "passed": true,
+      "checked": 50390,
+      "detail": "all findings join to a call, a real turn, and (unredacted) evidence text",
+      "examples": []
+    },
+    {
+      "id": "I7",
+      "name": "A failed write is never reported as a successful audit",
+      "passed": true,
+      "checked": 1,
+      "detail": "every run's reported processed count equals the rows stored",
+      "examples": []
+    },
+    {
+      "id": "I8",
+      "name": "Processing failures are recorded and recoverable",
+      "passed": true,
+      "checked": 1867,
+      "detail": "every storage/processing failure has a recoverable error row with its raw payload",
+      "examples": []
+    }
+  ],
+  "label_agreement": {
+    "scored_calls": 91373,
+    "exact_set_match": 91373,
+    "exact_match_rate": 1.0,
+    "micro_precision": 1.0,
+    "micro_recall": 1.0,
+    "per_policy": {
+      "VG-FIN-001": {
+        "tp": 9247,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "VG-PII-001": {
+        "tp": 6593,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "VG-CON-001": {
+        "tp": 8448,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "VG-ESC-001": {
+        "tp": 4854,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "VG-CLM-001": {
+        "tp": 9018,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "VG-SAF-001": {
+        "tp": 7408,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    },
+    "ambiguous_calls": 4814,
+    "ambiguous_flagged": 0,
+    "sample_mismatches": [],
+    "caveat": "Agreement with author-written synthetic templates; NOT real-world accuracy."
+  },
+  "db_size_megabytes": 248.0,
+  "assumptions": [
+    "Synthetic template data; transcripts are short (~10-20 turns) and text-only (no ASR noise).",
+    "Single process, single thread; analysis is pure Python regex (CPU-bound, GIL-limited).",
+    "SQLite in WAL mode on local disk; batch size as stated; one writer.",
+    "Latency = parse+validate+detect+score per call (excludes DB write, which is amortised per batch).",
+    "Label agreement measures agreement with author-written templates, not real-world accuracy."
+  ]
+}
